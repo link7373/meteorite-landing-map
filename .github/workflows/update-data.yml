@@ -49,6 +49,12 @@ jobs:
       - name: Regenerate detail pages, directory, and sitemap
         run: python scripts/generate_pages.py
 
+      # GitHub disables scheduled workflows after 60 days without repo activity.
+      # Stamping the run date guarantees a commit every month, even when the
+      # upstream data has not changed.
+      - name: Record run date
+        run: date -u +%F > data/last_checked.txt
+
       - name: Commit and push if anything changed
         run: |
           git add data/ m/ crater/ directory.html sitemap.xml robots.txt
